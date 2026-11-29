@@ -36,13 +36,13 @@ async def _get(client, path, params=None):
         return r.json()
 
 
-async def _emit(items, left):
+async def _emit(items, left, event="channel"):
     """Push and charge, never past the run's cap or the buyer's spending limit. Returns how many went out."""
     items = items[:left]
     if not items:
         return 0
     # pushed and charged together: Apify stores only as many as the buyer's spending limit allows
-    res = await Actor.push_data(items, charged_event_name="result")
+    res = await Actor.push_data(items, charged_event_name=event)
     if res is not None and res.event_charge_limit_reached:
         return -1  # the buyer's maximum spend for this run is reached
     return len(items)
@@ -90,7 +90,7 @@ async def _run(inp, key, mode, cap):
                     params["lang"] = langs[0]
                 data = await _get(client, "/posts", params) or {}
                 rows = data.get("results") or []
-                n = await _emit(rows, cap - done)
+                n = await _emit(rows, cap - done, "post")
                 if n < 0:
                     break
                 done += n
