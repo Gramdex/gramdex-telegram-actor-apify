@@ -1,5 +1,5 @@
 {
-  "title": "Telegram Channel Search & Stats",
+  "title": "Telegram Channel Scraper",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
@@ -97,7 +97,11 @@
       "type": "array",
       "editor": "stringList",
       "description": "For the channels mode: usernames or t.me links.",
-      "default": []
+      "default": [],
+      "prefill": [
+        "durov",
+        "telegram"
+      ]
     },
     "days": {
       "title": "Posts from the last N days",
@@ -113,7 +117,8 @@
       "minimum": 1,
       "maximum": 10000,
       "default": 100,
-      "description": "You pay per result, so this caps the cost of a run."
+      "description": "You pay per result, so this caps the cost of a run.",
+      "prefill": 50
     }
   },
   "required": [

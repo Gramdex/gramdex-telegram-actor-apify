@@ -1,4 +1,4 @@
-# Telegram Channel Search & Stats
+# Telegram Channel Scraper: Search, Stats & Posts
 
 Find Telegram channels, groups and bots by topic, language and size. Every result comes with stats that we **measured ourselves**, not the numbers a chat claims about itself: the language it really posts in, subscribers and growth, posts per day, engagement, and how often other channels cite it. You can also search the text of public channel posts.
 
@@ -9,7 +9,7 @@ Find Telegram channels, groups and bots by topic, language and size. Every resul
 - **Fast and reliable.** It doesn't scrape Telegram live, so you don't get blocked, logged out or rate limited. A search of 1,000 channels takes seconds.
 - **Measured stats.** The language comes from what a chat actually posts, not from its title. Growth comes from subscriber history. The citation index shows how often other channels forward or link it, so you can tell real influence from bought subscribers.
 - **Clean, structured output.** One row per chat, the same fields every time, ready for a spreadsheet, a CRM or your own code.
-- **Pay only for results.** You set the maximum, and a run never costs more than that.
+- **Light on cost.** It runs in 256 MB and finishes in seconds, and **Maximum results** caps every run.
 
 ## What you can do
 
@@ -123,7 +123,7 @@ Post search returns `channel`, `post_id`, `at`, `views`, `text` and `url`.
 
 ## Pricing
 
-You pay a small fee per result, as shown on this page. Examples:
+The current price is shown at the top of this page. Typical runs:
 
 | Run | Results |
 |---|---|
@@ -162,6 +162,10 @@ const run = await client.actor('gramdex/telegram-channel-search').call({
 const { items } = await client.dataset(run.defaultDatasetId).listItems();
 console.log(items);
 ```
+
+## Use it from AI agents
+
+Every Apify Actor can be called by AI agents through the [Apify MCP server](https://mcp.apify.com). Add it to Claude, Cursor, VS Code or any MCP client, and your agent can find Telegram channels and read their stats in the middle of a task: "find Spanish fitness channels over 50k subscribers and rank them by engagement".
 
 ## FAQ
 

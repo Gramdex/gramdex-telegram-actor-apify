@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "telegram-channel-search",
-  "title": "Telegram Channel Search & Stats",
-  "description": "Find public Telegram channels, groups and bots by topic, language and size, get measured stats (real language, growth, posting rate, engagement, citations) and search what public channels posted. Powered by Gramdex.",
+  "title": "Telegram Channel Scraper: Search, Stats & Posts (No Login)",
+  "description": "Find Telegram channels, groups and bots by topic, language and size. Get measured stats (real language, subscriber growth, posting rate, engagement, citation index) and search public posts. No Telegram account, phone or proxies needed.",
   "version": "1.0",
   "buildTag": "latest",
   "input": "./input_schema.json",
@@ -25,6 +25,21 @@
               "engagement",
               "citation_index",
               "verified_owner",
+              "url"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        },
+        "posts": {
+          "title": "Posts",
+          "transformation": {
+            "fields": [
+              "channel",
+              "at",
+              "views",
+              "text",
               "url"
             ]
           },
