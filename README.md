@@ -1,4 +1,4 @@
-# Telegram Channel Scraper: Search, Stats & Posts
+# Telegram Scraper: Channels, Groups, Bots & Posts
 
 Find Telegram channels, groups and bots by topic, language and size. Every result comes with stats that we **measured ourselves**, not the numbers a chat claims about itself: the language it really posts in, subscribers and growth, posts per day, engagement, and how often other channels cite it. You can also search the text of public channel posts.
 
