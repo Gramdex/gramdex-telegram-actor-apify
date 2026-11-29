@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Telegram channels, groups, bots and posts",
+  "description": "One dataset item per channel, group or bot (search and channels modes) or per public post (posts mode).",
+  "properties": {
+    "channels": {
+      "type": "string",
+      "title": "Channels",
+      "description": "Channels, groups and bots with measured stats: language, subscribers, growth, posts per day, engagement, quality and citation index.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=channels"
+    },
+    "posts": {
+      "type": "string",
+      "title": "Posts",
+      "description": "Public posts found in posts mode: channel, time, views, text and link.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=posts"
+    }
+  }
+}
