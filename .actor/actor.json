@@ -13,10 +13,29 @@
       "views": {
         "channels": {
           "title": "Channels",
-          "transformation": {"fields": ["username", "title", "kind", "language", "subscribers", "growth_30d", "posts_per_day", "engagement", "citation_index", "verified_owner", "url"]},
-          "display": {"component": "table"}
+          "transformation": {
+            "fields": [
+              "username",
+              "title",
+              "kind",
+              "language",
+              "subscribers",
+              "growth_30d",
+              "posts_per_day",
+              "engagement",
+              "citation_index",
+              "verified_owner",
+              "url"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
         }
       }
     }
-  }
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256
 }
