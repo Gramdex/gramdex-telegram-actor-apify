@@ -10,6 +10,142 @@
   "storages": {
     "dataset": {
       "actorSpecification": 1,
+      "fields": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "Telegram username"
+          },
+          "title": {
+            "type": "string",
+            "description": "Name of the chat"
+          },
+          "kind": {
+            "type": "string",
+            "description": "channel, group or bot"
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Language the chat really posts in, measured from its posts"
+          },
+          "subscribers": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Subscribers or members"
+          },
+          "growth_7d": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Subscriber change in the last 7 days, percent"
+          },
+          "growth_30d": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Subscriber change in the last 30 days, percent"
+          },
+          "posts_per_day": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Average posts per day"
+          },
+          "engagement": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Average views per post divided by subscribers"
+          },
+          "quality": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "0 to 100 quality score"
+          },
+          "citation_index": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "How often other channels forward or link it"
+          },
+          "cited_by": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many channels cite it"
+          },
+          "verified_owner": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "The owner verified the chat on Gramdex"
+          },
+          "last_post_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Time of the latest post"
+          },
+          "url": {
+            "type": "string",
+            "description": "Link to the chat or the post"
+          },
+          "channel": {
+            "type": "string",
+            "description": "Posts mode: the channel that posted"
+          },
+          "post_id": {
+            "type": "integer",
+            "description": "Posts mode: post number in the channel"
+          },
+          "at": {
+            "type": "string",
+            "description": "Posts mode: when it was posted"
+          },
+          "views": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Posts mode: views"
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Posts mode: the post text"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Channels mode: the chat description"
+          },
+          "history": {
+            "type": "array",
+            "description": "Channels mode: subscribers per day, last 90 days"
+          }
+        }
+      },
       "views": {
         "channels": {
           "title": "Channels",

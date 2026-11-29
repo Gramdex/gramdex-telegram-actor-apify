@@ -186,3 +186,5 @@ Yes. Gramdex also offers monitoring and alerts, intelligence search, exports and
 
 **Something doesn't work.**
 Open an issue on the Issues tab of this Actor and we will answer there.
+
+**Did it save you time?** A rating on this page helps other people find it.
