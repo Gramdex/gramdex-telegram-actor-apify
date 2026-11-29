@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "telegram-channel-search",
+  "title": "Telegram Channel Search & Stats",
+  "description": "Find public Telegram channels, groups and bots by topic, language and size, get measured stats (real language, growth, posting rate, engagement, citations) and search what public channels posted. Powered by Gramdex.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "channels": {
+          "title": "Channels",
+          "transformation": {"fields": ["username", "title", "kind", "language", "subscribers", "growth_30d", "posts_per_day", "engagement", "citation_index", "verified_owner", "url"]},
+          "display": {"component": "table"}
+        }
+      }
+    }
+  }
+}

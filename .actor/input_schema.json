@@ -1,0 +1,27 @@
+{
+  "title": "Telegram Channel Search & Stats",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "What to get",
+      "type": "string",
+      "editor": "select",
+      "enum": ["search", "channels", "posts"],
+      "enumTitles": ["Search channels, groups and bots", "Stats for specific channels (by username)", "Search what public channels posted"],
+      "default": "search",
+      "description": "search: find chats by words and filters. channels: full stats and 90-day subscriber history for the usernames you list. posts: search the text of public channel posts."
+    },
+    "query": {"title": "Words", "type": "string", "editor": "textfield", "description": "For search: words in the name or description. For posts: words, AND, OR, NOT, \"phrases\", word*.", "prefill": "crypto news"},
+    "languages": {"title": "Languages", "type": "array", "editor": "stringList", "description": "Two-letter codes of the language a chat really posts in, e.g. en, ru, fa, ar, he. Empty: all.", "default": []},
+    "kinds": {"title": "Kinds", "type": "array", "editor": "select", "items": {"type": "string", "enum": ["channel", "group", "bot"]}, "description": "Empty: all kinds.", "default": []},
+    "category": {"title": "Category slug", "type": "string", "editor": "textfield", "description": "Optional, as in the Gramdex catalog URL, e.g. news, crypto, tech."},
+    "minSubscribers": {"title": "Minimum subscribers", "type": "integer", "minimum": 0, "description": "Optional."},
+    "maxSubscribers": {"title": "Maximum subscribers", "type": "integer", "minimum": 0, "description": "Optional."},
+    "sort": {"title": "Sort by", "type": "string", "editor": "select", "enum": ["subs", "growth", "er", "active", "new", "quality", "ci"], "enumTitles": ["Subscribers", "Growth", "Engagement", "Most active", "Newest", "Quality", "Citation index"], "default": "subs"},
+    "usernames": {"title": "Usernames", "type": "array", "editor": "stringList", "description": "For the channels mode: usernames or t.me links.", "default": []},
+    "days": {"title": "Posts from the last N days", "type": "integer", "minimum": 0, "maximum": 365, "description": "For the posts mode. 0: any time.", "default": 30},
+    "maxResults": {"title": "Maximum results", "type": "integer", "minimum": 1, "maximum": 10000, "default": 100, "description": "You pay per result, so this caps the cost of a run."}
+  },
+  "required": ["mode"]
+}
