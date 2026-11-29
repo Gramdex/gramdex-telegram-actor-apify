@@ -143,7 +143,7 @@ Python:
 from apify_client import ApifyClient
 
 client = ApifyClient("<YOUR_APIFY_TOKEN>")
-run = client.actor("gramdex/telegram-channel-search").call(run_input={
+run = client.actor("gramdexofficial/gramdex").call(run_input={
     "mode": "search", "query": "fitness", "languages": ["es"], "maxResults": 100,
 })
 for item in client.dataset(run["defaultDatasetId"]).iterate_items():
@@ -156,7 +156,7 @@ JavaScript:
 import { ApifyClient } from 'apify-client';
 
 const client = new ApifyClient({ token: '<YOUR_APIFY_TOKEN>' });
-const run = await client.actor('gramdex/telegram-channel-search').call({
+const run = await client.actor('gramdexofficial/gramdex').call({
     mode: 'channels', usernames: ['durov', 'telegram'],
 });
 const { items } = await client.dataset(run.defaultDatasetId).listItems();
